@@ -8,6 +8,22 @@ Guidelines for humans and agents working in this repo.
 - **No personal content.** No kids' drawings, family art, monograms, photos, names, or finished one-off models. Those live in private project folders that *import* from here. If a component needs art to demo, use a generic shape.
 - A part becomes a component when it **recurs** across at least two projects or is clearly going to. Don't force one-offs in. See `docs/component-audit.md`.
 
+## Before adding a component: check prior art
+
+Don't rebuild what already exists in good enough parametric form. Before writing geometry:
+
+1. **build123d itself:** `Hole`, `CounterBoreHole`, `CounterSinkHole`, `Text`, joints, `offset`/`fillet`/`chamfer`, sketches.
+2. **`bd_warehouse`** (build123d's parts library): fasteners, threads, gears, bearings, pipes, flanges, OpenBuilds parts.
+3. **Other build123d / CadQuery libraries:** search GitHub and PyPI for `build123d <thing>` and `cadquery <thing>` (e.g. `cq_warehouse`). CadQuery code ports easily.
+4. **Reference designs:** BOSL2 (OpenSCAD) for parametric ideas, and MakerWorld or Printables for print-proven designs. Check the license before porting anything.
+
+Then decide, in this order:
+- **Use it:** depend on it, and only add our tolerances (a thin wrapper or just YAML values).
+- **Wrap it:** subclass or compose it when it needs print-specific changes (clearances, teardrops, lead-ins).
+- **Write our own:** only when nothing fits or it can't be tuned for printing.
+
+Record the search and the decision in a **Prior art** section of `docs/components/<name>.md`: what was checked, what was used, and why not the rest. The `new-component` skill walks through this.
+
 ## Layout
 
 | Path | What |
