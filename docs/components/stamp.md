@@ -6,3 +6,13 @@ Round stamp plate (5 mm) with the dovetail channel in its back and an optional r
 - From SVG, use `design_from_svg(path, height=...)`. Shapes must be filled: convert strokes to paths first.
 - Blank slugs (`p3d slug`) can also be decorated in Bambu Studio: right-click the top face → Add part → Text or SVG. Mirror it.
 - Print face-up. There's a +Y tick on the edge for orientation.
+
+## Prior art (checked 2026-12-19)
+
+| Source | What | Verdict |
+|---|---|---|
+| MakerWorld modular / interchangeable clay stamps (e.g. [model 2439280](https://makerworld.com/en/models/2439280)) | a handle with a sliding dovetail rail and plates that slide on; handle printed upright, plates face-up | **Same concept**, which validates the dovetail approach. Reference only; nothing to vendor. |
+| Threaded stamp handles (`bd_warehouse.Thread` could generate them) | screw-on heads | Rejected: a thread doesn't hold the orientation of the art (no +Y), and thread fit is fiddly to tune. |
+| Bayonet / twist-lock stamps | quarter-turn lock with a fit clearance setting | Possible alternative for the handle. Not needed while the dovetail works. |
+| Parametric text stamps | relief 0.8–3 mm; an optional raised **rim** acting as a depth stop | Our relief of 1.5 mm is in range. **Tweak:** add an optional rim height to `StampSlug` for even-depth medallions. |
+| Draft angle | no published guidance found | Our 8° is our own choice; keep it until impressions say otherwise. |

@@ -32,3 +32,17 @@ A tapered dovetail rail under a handle slides into a channel in the back of a pa
 - **Print orientation:**
   - Handles print top-down with the rail up, so the sloped sides need no supports.
   - Plates print face-up, with the channel on the bed. Keep elephant-foot compensation on (0.15) or the channel mouth narrows.
+
+## Prior art (checked 2026-12-19)
+
+| Source | What | Verdict |
+|---|---|---|
+| build123d 0.15 | no dovetail object | — |
+| [bd_warehouse @ 27da3e2](https://github.com/gumyr/bd_warehouse/tree/27da3e2a1c9377f7731a4931f0e45a2f0751b9ed/src/bd_warehouse) | bearings, fasteners, threads, gears, flanges, pipes, sprockets, … ; no joiners | — |
+| [BOSL2 `dovetail()` @ e3d3317](https://github.com/BelfrySCAD/BOSL2/blob/e3d33174a6c971cccd78fd3d7913c18387b89a43/joiners.scad#L565-L760) (OpenSCAD, BSD-2) | tapered male/female dovetail; slope/angle, `taper`/`back_width`, `chamfer`/`radius`, `entry_slot_length`; `$slop` applied to the female only, widening it *and* deepening it | **Same design as ours.** Not usable directly (OpenSCAD), so we keep our own. |
+| Vendor guides ([Formlabs](https://formlabs.com/blog/how-to-3d-print-interlocking-joints/), [QIDI](https://qidi3d.com/blogs/news/how-to-3d-print-interlocking-parts-and-assemblies)) | 0.20–0.30 mm per side for an untapered sliding dovetail at 0.2 mm layers; slide parallel to the layer lines; clearance only on sliding faces | Our taper wedges the joint, so it needs less clearance (0.10–0.20 measured loose). Both of our parts already slide parallel to the layers. |
+
+Tweaks taken from this:
+- **Corner chamfer / entry chamfer option** (as BOSL2 has): softens the channel mouth and the rail edges. Already planned as the 0.4 mm entry chamfer.
+- **Angle:** ours is ≈30° from vertical, much steeper than woodworking's 1:6 (≈9.5°, BOSL2's default). That's intentional: it gives more hold on a 2.2 mm-high joint, and the rail prints rail-up with no support. Keep it.
+- Nothing worth vendoring.
