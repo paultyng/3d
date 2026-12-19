@@ -1,0 +1,17 @@
+# Measured fits for one printer + nozzle + material + process profile.
+# Components read their clearances from here; geometry itself stays printer-agnostic.
+printer: Bambu Lab H2D
+nozzle_mm: 0.4
+material: PLA
+process: "0.12mm Fine (Bambu system preset)"
+slicer:
+  elephant_foot_compensation: 0.15
+  xy_hole_compensation: 0
+  xy_contour_compensation: 0
+  ironing: false
+
+dovetail:
+  # Per-side clearance cut into the channel (the rail is always nominal).
+  # 2026-12-19: rails at 0.10 / 0.15 / 0.20 all fit slightly loose.
+  # PENDING: channel fit test (0.00 / 0.03 / 0.06 / 0.09 / 0.12); update with the winner.
+  channel_clear: 0.15

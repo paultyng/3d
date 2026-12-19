@@ -1,0 +1,20 @@
+[project]
+name = "print-components"
+version = "0.1.0"
+description = "Reusable, parametric 3D-printing components (build123d) with measured printer tolerances and Bambu Studio tooling"
+requires-python = ">=3.12"
+dependencies = [
+    "build123d>=0.15",
+    "shapely>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+p3d = "tools.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["components*", "tools*"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
