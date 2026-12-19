@@ -57,3 +57,11 @@ def test_fit_matrix_parts_valid():
     from p3d.fit import fit_matrix
     for _, p in fit_matrix():
         assert p.is_valid and len(p.solids()) == 1
+
+
+def test_stamp_case_lid_seats_without_overlap():
+    from p3d.stamp_case import StampCaseBox, StampCaseLid
+    b, l = StampCaseBox(), StampCaseLid()
+    assert b.is_valid and l.is_valid and len(b.solids()) == 1 and len(l.solids()) == 1
+    b.joints["lid"].attach(l.joints["lid"])
+    assert (b & l).volume < 1e-6

@@ -31,6 +31,8 @@ def main(argv=None):
     sub.add_parser("rail"); sub.add_parser("cutter")
     fc = sub.add_parser("fit-channels"); fc.add_argument("--clears", default="0,0.03,0.06,0.09,0.12")
     fr = sub.add_parser("fit-rails"); fr.add_argument("--clears", default="0.10,0.15,0.20")
+    cs = sub.add_parser("case", help="carry case for stamps + handle (magnet lid)")
+    cs.add_argument("--slots", type=int, default=16); cs.add_argument("--max-d", type=float, default=50.0)
     fm = sub.add_parser("fit-matrix", help="generic fit coupons: measure once per profile")
     fm.add_argument("--clears", default="0,0.05,0.10,0.15,0.20,0.25,0.30")
     sub.add_parser("profile-lock", help="record hashes of profiles/bambu-studio/*.json in the tolerances file")
@@ -61,6 +63,12 @@ def main(argv=None):
         _write("fit_channels", dt.fit_channels(clears(a.clears)), out)
     elif a.cmd == "fit-rails":
         _write("fit_rails", dt.fit_rails(clear, clears(a.clears)), out)
+    elif a.cmd == "case":
+        from p3d import stamp_case as sc
+        mag = fits.clear("vertical_hole", "glue", default=0.15)
+        lip = fits.clear("flat_slide", "free", default=0.3)
+        _write(f"stamp_case_{a.slots}", [("box", sc.StampCaseBox(a.slots, a.max_d, magnet_clear=mag)),
+                                          ("lid", sc.StampCaseLid(a.slots, a.max_d, magnet_clear=mag, lip_clear=lip))], out)
     elif a.cmd == "fit-matrix":
         from p3d.fit import fit_matrix
         _write("fit_matrix", fit_matrix(clears(a.clears)), out)
