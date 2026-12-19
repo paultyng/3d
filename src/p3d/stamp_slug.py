@@ -7,9 +7,10 @@ the handle.
 """
 import math
 
-from build123d import Box, Compound, Cylinder, Face, Plane, Pos, Solid, extrude, import_svg, mirror
+from build123d import (BasePartObject, Box, Compound, Cylinder, Face, Mode, Plane, Pos,
+                       RotationLike, Solid, extrude, import_svg, mirror)
 
-from components import dovetail as dt
+from p3d import dovetail as dt
 
 PLATE_T = 5.0      # plate thickness
 RELIEF = 1.5       # design height above the plate
@@ -59,3 +60,15 @@ def plate(design=None, clear: float = 0.15, diameter: float | None = None,
         raised = extrude(art.moved(Pos(0, 0, PLATE_T)), relief, taper=draft)
         body = body + raised
     return body
+
+
+class StampSlug(BasePartObject):
+    """Stamp plate as a build123d object. Origin at the centre of the back (channel) face,
+    design toward +Z; carries the ``"dovetail"`` joint for a :class:`p3d.stamp_handle.StampHandle`."""
+
+    def __init__(self, design=None, clearance: float = 0.15, diameter: float | None = None,
+                 relief: float = RELIEF, draft: float = DRAFT, mirror_design: bool = True,
+                 rotation: RotationLike = (0, 0, 0), align=None, mode: Mode = Mode.ADD):
+        super().__init__(plate(design, clearance, diameter, relief, draft, mirror_design),
+                         rotation, align, mode)
+        dt.channel_joint(self)

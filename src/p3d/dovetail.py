@@ -11,7 +11,8 @@ it is cut into the channel only, so one rail fits every channel ever printed.
 import math
 from dataclasses import dataclass
 
-from build123d import Axis, Box, Cylinder, Pos, Solid, Vector, Wire
+from build123d import (Align, Axis, BasePartObject, Box, Cylinder, Location, Mode, Pos,
+                       RigidJoint, RotationLike, Solid, Vector, Wire)
 from shapely.geometry import Polygon, box
 
 
@@ -45,7 +46,7 @@ def _loft(poly: Polygon, y0: float, y1: float, k: float, zsign: int) -> Solid:
     f0 = (width + k * (y1 - y0)) / width
     w0 = Wire.make_polygon([Vector(x * f0, y0, zsign * d) for x, d in pts], close=True)
     w1 = Wire.make_polygon([Vector(x, y1, zsign * d) for x, d in pts], close=True)
-    return Solid.make_loft([w0, w1], ruled=True)
+    return Solid.loft([w0, w1], ruled=True)
 
 
 def _trapezoid(d: Dovetail, offset: float = 0.0) -> Polygon:
@@ -88,6 +89,38 @@ def min_plate_diameter(clear: float, min_wall: float = 1.6, d: Dovetail = STANDA
     stop = d.rail_len / 2 + clear
     half = d.wide / 2 + clear + min_wall
     return 2 * math.hypot(stop, half)
+
+
+# ---------------------------------------------------------------- build123d objects
+JOINT = "dovetail"
+
+
+class DovetailRail(BasePartObject):
+    """The rail as a build123d object (algebra or builder mode). Origin and the
+    ``"dovetail"`` RigidJoint sit at the joint face; the rail hangs below z = 0."""
+
+    def __init__(self, d: Dovetail = STANDARD, size_offset: float = 0.0,
+                 rotation: RotationLike = (0, 0, 0), align=None, mode: Mode = Mode.ADD):
+        self.dovetail = d
+        super().__init__(rail(d, size_offset), rotation, align, mode)
+        RigidJoint(JOINT, self, Location())
+
+
+class DovetailChannel(BasePartObject):
+    """Channel cutter (default ``mode=Mode.SUBTRACT``). Place it at a part's joint face;
+    the channel is cut upward (+Z) from there and opens toward -Y. The ``"dovetail"``
+    joint faces -Z, so ``part.joints["dovetail"].attach(rail_part.joints["dovetail"])``
+    seats a rail in it."""
+
+    def __init__(self, clearance: float, y_start: float = -40.0, d: Dovetail = STANDARD,
+                 rotation: RotationLike = (0, 0, 0), align=None, mode: Mode = Mode.SUBTRACT):
+        self.dovetail = d
+        super().__init__(channel_cutter(clearance, y_start, d), rotation, align, mode)
+
+
+def channel_joint(part) -> RigidJoint:
+    """Add the ``"dovetail"`` joint to a part whose channel was cut at its origin."""
+    return RigidJoint(JOINT, part, Location((0, 0, 0), (0, 180, 0)))
 
 
 # ---------------------------------------------------------------- fit tests

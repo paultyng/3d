@@ -12,18 +12,32 @@ Guidelines for humans and agents working in this repo.
 
 | Path | What |
 |---|---|
-| `components/<name>/__init__.py` | build123d code, pure functions returning solids |
-| `components/<name>/README.md` | spec: dimensions, mating rules, print orientation, test status |
+| `src/p3d/<name>.py` | one component module (build123d) |
+| `docs/components/<name>.md` | spec: dimensions, mating rules, print orientation, test status |
+| `src/p3d/export.py` | print orientation, plate layout, STEP + 3MF writing |
+| `src/p3d/tolerances.py` | loads the tolerances YAML |
+| `tests/` | pytest: validity, single solid, volume regressions, joints |
 | `tolerances/<printer>-<nozzle>-<material>.yaml` | measured clearances + slicer settings they were measured with |
 | `profiles/bambu-studio/` | exported Bambu Studio presets (JSON) |
-| `tools/cli.py` | `p3d` CLI: builds parts and fit tests to `build/` |
+| `src/p3d/cli.py` | `p3d` CLI: builds parts and fit tests to `build/` |
 | `docs/` | audits, notes |
 | `build/` | generated output, gitignored |
+
+## build123d conventions (stay close to upstream)
+
+This is a normal build123d library, in the style of `bd_warehouse`, so components mix with anyone's build123d code:
+
+- A public part is a **`BasePartObject` subclass** (`DovetailRail`, `StampSlug`, …). It takes `rotation`, `align` and `mode` and works in both algebra mode (`part - DovetailChannel(0.15)`) and builder mode (`with BuildPart(): …`). Cutters default to `mode=Mode.SUBTRACT`.
+- Lower-level functions returning `Solid` (`rail()`, `channel_cutter()`) sit alongside for direct use.
+- Mating parts carry **named `RigidJoint`s** (e.g. `"dovetail"`), so assemblies use `a.joints["dovetail"].attach(b.joints["dovetail"])`.
+- Use current build123d APIs (e.g. `Solid.loft`, `Joint.attach`), not deprecated ones. Treat deprecation warnings as bugs.
+- Library code does no I/O. Clearances are arguments; only the CLI reads tolerances YAML.
+- View with `ocp_vscode` (`uv sync --extra view`). STEP is the hand-off to other CAD.
 
 ## Geometry conventions
 
 - Units mm. +Z is print-up. +Y is "up" for art and orientation marks.
-- Functions return parts **in print orientation, sitting on z = 0** (or provide `for_print()`).
+- Parts are modelled in their **use frame**, with the origin at the mating face. Print orientation is an export concern (`p3d.export.flipped` / `on_bed`). Each component's doc says which way it prints.
 - **Clearance lives on the receiving side** (channel, hole, socket). The male part is always nominal, so already-printed parts keep fitting after retuning.
 - Clearances are never hard-coded in geometry: pass them in, read defaults from the tolerances YAML.
 - Respect the nozzle: walls ≥ 3 line widths where load-bearing (`MIN_WALL`), features ≥ 1 line width, no slivers at edges (add lead-ins/notches instead).
@@ -54,6 +68,6 @@ Guidelines for humans and agents working in this repo.
 
 ## Workflow for changes
 
-- Python ≥ 3.12, `uv`. Run `uv run p3d …` to regenerate; check watertightness and dimensions numerically (section widths, volumes) before handing over files.
+- Python ≥ 3.12, `uv`. Run `uv run --group dev pytest` and `uv run p3d …` to regenerate; check watertightness and dimensions numerically (section widths, volumes) before handing over files.
 - Compare against previously printed parts when changing a component; state any difference in mm.
 - Branch per change; no PRs unless asked.

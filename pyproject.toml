@@ -1,5 +1,5 @@
 [project]
-name = "print-components"
+name = "p3d"
 version = "0.1.0"
 description = "Reusable, parametric 3D-printing components (build123d) with measured printer tolerances and Bambu Studio tooling"
 requires-python = ">=3.12"
@@ -10,10 +10,16 @@ dependencies = [
 ]
 
 [project.scripts]
-p3d = "tools.cli:main"
+p3d = "p3d.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["components*", "tools*"]
+where = ["src"]
+
+[project.optional-dependencies]
+view = ["ocp-vscode"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
 
 [build-system]
 requires = ["setuptools>=68"]

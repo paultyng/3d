@@ -2,13 +2,14 @@
 rail below it. An orientation groove runs up the side at +Y (matches the stamp's tick).
 Optional top art (faces in XY, reading from above) is recessed into the top.
 
-`handle()` returns the part in use orientation (rail down). `for_print()` flips it so the
-top sits on the bed and the rail points up: the dovetail's sloped sides then print
+`handle()` / `StampHandle` are in use orientation (rail down). Print it flipped
+(`p3d.export.flipped`) so the top sits on the bed and the rail points up: the dovetail's sloped sides then print
 without supports.
 """
-from build123d import Axis, Box, Polyline, Pos, Solid, extrude, make_face, revolve
+from build123d import (Axis, BasePartObject, Box, Location, Mode, Polyline, Pos, RigidJoint,
+                       RotationLike, Solid, extrude, make_face, revolve)
 
-from components import dovetail as dt
+from p3d import dovetail as dt
 
 # (radius, z) from the pad (z = 0) up
 PROFILES = {
@@ -40,7 +41,12 @@ def handle(style: str = "knob", top_art=None) -> Solid:
     return body
 
 
-def for_print(part: Solid) -> Solid:
-    """Flip a handle top-down (rail up) and sit it on z = 0."""
-    p = part.rotate(Axis.X, 180)
-    return p.moved(Pos(0, 0, -p.bounding_box().min.Z))
+class StampHandle(BasePartObject):
+    """Handle as a build123d object, in use orientation (rail down, joint face at z = 0).
+    Carries the ``"dovetail"`` joint: ``slug.joints["dovetail"].attach(handle.joints["dovetail"])``."""
+
+    def __init__(self, style: str = "knob", top_art=None,
+                 rotation: RotationLike = (0, 0, 0), align=None, mode: Mode = Mode.ADD):
+        self.style = style
+        super().__init__(handle(style, top_art), rotation, align, mode)
+        RigidJoint(dt.JOINT, self, Location())

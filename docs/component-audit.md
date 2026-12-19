@@ -6,11 +6,11 @@ machine, not in this repo yet.
 
 ## Already here
 
-| Component | Source project | Status |
-|---|---|---|
-| `dovetail` (rail, channel cutter, fit tests) | pottery stamps | channel clearance under test (0.00–0.12) |
-| `stamp_slug` | pottery stamps | done |
-| `stamp_handle` (knob/classic/thumb) | pottery stamps | done |
+| Component | Classes | Source project | Status |
+|---|---|---|---|
+| Dovetail joint (+ fit tests) | `DovetailRail`, `DovetailChannel` | pottery stamps | channel clearance under test (0.00–0.12) |
+| Stamp slug | `StampSlug` | pottery stamps | done; matches the printed plates |
+| Stamp handle | `StampHandle("knob" \| "classic" \| "thumb")` | pottery stamps | done; knob matches the printed one, top art optional (none by default) |
 
 ## Wooden-railway trains (Brio-compatible) — strongest candidate
 
@@ -19,7 +19,7 @@ two chassis that differ only in length: 92 mm and 82 mm (light rail half).
 The 92 mm plates were byte-identical across three vehicles, so it is already a
 component in practice.
 
-Proposed `components/train_chassis/` parameters (last generated values,
+Proposed `p3d.train` (`TrainChassis`, `Wheel`, `MagnetPocket`) parameters (last generated values,
 **not yet test-printed**):
 
 | Param | Value | Note |
