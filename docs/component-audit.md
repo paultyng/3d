@@ -39,8 +39,7 @@ Proposed `p3d.train` (`TrainChassis`, `Wheel`, `MagnetPocket`) parameters (last 
 
 Split into sub-components:
 
-- `magnet_pocket(d, h, clear)` — shared with anything magnetic (also useful
-  for stamp storage, organizers).
+- `insert_pocket` (see below): magnet pockets, shared with the cup and the phone case.
 - `axle_hole(d, teardrop=True)` and `wheel(d, t, bore)` — print-in-place-free
   axles on filament or wire.
 - `filament_dowel_hole(r)` — alignment pins from 1.75 mm offcuts.
@@ -49,6 +48,15 @@ Split into sub-components:
 Tolerances to add to `tolerances/h2d-0.4-pla.yaml` once measured with
 calipers: axle hole free-spin, wheel bore press-fit, magnet pocket press-fit,
 dowel hole.
+
+## From other projects (descriptions only, no files)
+
+| Candidate | Uses | Decision |
+|---|---|---|
+| **Insert pocket** (magnets, rings, nuts) | train couplers (8×2 magnet, press-fit); a cup base (three 8×2 magnets glued flush, open pockets); a phone case (stick-on Qi2 ring sealed in at a print pause) | **Add** as `p3d.insert_pocket`. Variants: `press` (tight, open), `glue` (loose, flush, open), `embedded` (closed over at a pause). Includes a helper that returns the pause layer: the first layer above the pocket, snapped to the layer grid from the first-layer height. Prior art: build123d `Hole` covers the plain blind hole, so we wrap it to add clearances, an entry chamfer and the embedded cap. Tolerances `# untested` until a fit coupon is printed. |
+| **Gridfinity bin** | two drawer projects (a 17×9-unit baseplate with 9 bins; an 8×7 grid under a lift-out tray) | **Meets the two-project rule.** Gridfinity is an open, widely implemented spec, so run the prior-art search first and expect to **use or wrap** an existing build123d/CadQuery implementation rather than write one. Only bin-specific options (labels, dividers, magnet-free bases to suit gridflock) belong here. |
+| Drill template hooking over an edge | cup project | One-off for now. Revisit as a generic drill jig if another one comes up. |
+| Lift-out tray rails | drawer project | One-off. |
 
 ## Plate rule (tooling, not geometry)
 
