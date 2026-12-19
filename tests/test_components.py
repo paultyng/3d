@@ -43,3 +43,17 @@ def test_single_valid_solid(p):
     assert p.is_valid and len(p.solids()) == 1
 
 
+
+
+def test_tolerances_lookup():
+    from p3d import tolerances
+    fits = tolerances.load()
+    assert fits.component("dovetail.channel") == pytest.approx(0.15)
+    with pytest.warns(UserWarning):
+        assert fits.clear("vertical_hole", "press", default=0.05) == 0.05
+
+
+def test_fit_matrix_parts_valid():
+    from p3d.fit import fit_matrix
+    for _, p in fit_matrix():
+        assert p.is_valid and len(p.solids()) == 1

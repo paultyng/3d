@@ -18,8 +18,8 @@ Follow AGENTS.md. Steps:
    - Modelled in the use frame with the origin at the mating face.
    - Clearances as arguments, on the receiving side.
    - Export it from `src/p3d/__init__.py`.
-6. **Fit test:** if the fit matters, add a `fit_*` generator (stepped clearances marked with dots) and a `p3d fit-*` command.
-7. **Tolerances:** add keys to `tolerances/*.yaml`, marked `# untested` until printed and measured.
+6. **Fits:** express every fit as a class (`fits.clear(orientation, fit)`) so the part prints right using the existing measurements. Add a component-specific fit test and a `components:` entry only when no class describes the fit (tapers, snaps, flexures), and record which class it is closest to.
+7. **Tolerances:** don't invent numbers. Anything unmeasured stays `null`, with a documented default.
 8. **Doc:** `docs/components/<name>.md`, covering spec, mating rules, print orientation, test status and **Prior art**.
 9. **Tests:** in `tests/`, check validity, a single solid, a volume regression, and that joints mate without overlap.
 10. **Verify:** run `uv run --group dev pytest` and `uv run p3d …`, then compare against any already-printed part (in mm).

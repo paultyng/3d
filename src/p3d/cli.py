@@ -5,8 +5,10 @@
   p3d rail | cutter
   p3d fit-channels [--clears 0,0.03,0.06,0.09,0.12]
   p3d fit-rails    [--clears 0.10,0.15,0.20]
+  p3d fit-matrix   generic fit coupons, once per print profile
+  p3d profile-lock record Bambu preset hashes for the tolerances file
 
-Clearances come from --tolerances (default tolerances/h2d-0.4-pla.yaml). Outputs go to
+Clearances come from --tolerances (default tolerances/h2d-0.4-pla-0.12fine.yaml). Outputs go to
 build/<name>.step and build/<name>.3mf, every part dropped onto z = 0.
 """
 import argparse
@@ -29,10 +31,17 @@ def main(argv=None):
     sub.add_parser("rail"); sub.add_parser("cutter")
     fc = sub.add_parser("fit-channels"); fc.add_argument("--clears", default="0,0.03,0.06,0.09,0.12")
     fr = sub.add_parser("fit-rails"); fr.add_argument("--clears", default="0.10,0.15,0.20")
+    fm = sub.add_parser("fit-matrix", help="generic fit coupons: measure once per profile")
+    fm.add_argument("--clears", default="0,0.05,0.10,0.15,0.20,0.25,0.30")
+    sub.add_parser("profile-lock", help="record hashes of profiles/bambu-studio/*.json in the tolerances file")
     a = ap.parse_args(argv)
 
-    tol = tolerances.load(a.tolerances)
-    clear = float(tol["dovetail"]["channel_clear"])
+    if a.cmd == "profile-lock":
+        for k, v in tolerances.lock(a.tolerances).items():
+            print(f"  {k}: {v[:12]}")
+        return
+    fits = tolerances.load(a.tolerances)
+    clear = fits.component("dovetail.channel", default=0.15)
     out = pathlib.Path(a.out)
     clears = lambda s: [float(v) for v in s.split(",")]
 
@@ -52,6 +61,9 @@ def main(argv=None):
         _write("fit_channels", dt.fit_channels(clears(a.clears)), out)
     elif a.cmd == "fit-rails":
         _write("fit_rails", dt.fit_rails(clear, clears(a.clears)), out)
+    elif a.cmd == "fit-matrix":
+        from p3d.fit import fit_matrix
+        _write("fit_matrix", fit_matrix(clears(a.clears)), out)
 
 
 if __name__ == "__main__":

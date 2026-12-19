@@ -1,0 +1,53 @@
+# Measured fits for ONE print profile. Any part printed with this profile can use these
+# numbers without its own test print. If the profile changes, remeasure (p3d fit-matrix).
+#
+# All values: per-side clearance (mm) added to the RECEIVING feature (hole, slot, channel);
+# the inserted part stays nominal.
+
+profile:
+  printer: Bambu Lab H2D
+  nozzle_mm: 0.4
+  material: PLA
+  # The exact Bambu Studio presets these were measured with (exported JSON in
+  # profiles/bambu-studio/). p3d warns if a file's hash no longer matches.
+  bambu:
+    machine: null    # TODO export: "Bambu Lab H2D 0.4 nozzle"
+    process: null    # TODO export: "0.12mm Fine" + overrides below
+    filament: null   # TODO export: the PLA preset used
+  sha256: {}         # filled by `p3d profile-lock`
+  overrides:         # settings changed from the system presets
+    elephant_foot_compensation: 0.15
+    xy_hole_compensation: 0
+    xy_contour_compensation: 0
+    ironing: false
+
+# Fit classes, measured with `p3d fit-matrix`, by feature orientation:
+#   vertical_hole   hole axis along Z (round in each layer)
+#   horizontal_hole hole axis in XY, teardrop (crosses layers)
+#   flat_slide      prismatic slide in XY (rails, dovetails, drawers)
+# Classes, tightest first:
+#   press  pushed in with force, holds by itself (magnets, pins)
+#   snug   by hand, no play (location, alignment)
+#   slide  moves under light force, no visible play
+#   free   moves or spins freely (axles, hinges)
+#   glue   visible gap for adhesive (flush-glued inserts)
+# null = not measured yet; components fall back to their documented default and warn.
+fits:
+  vertical_hole:   {press: null, snug: null, slide: null, free: null, glue: null}
+  horizontal_hole: {press: null, snug: null, slide: null, free: null, glue: null}
+  flat_slide:      {press: null, snug: null, slide: null, free: null, glue: null}
+
+# Component-specific values, used only when a fit class doesn't capture the part
+# (e.g. the dovetail's taper wedges it, so it runs tighter than a plain slide).
+components:
+  dovetail.channel:
+    clear: 0.15
+    class: [flat_slide, snug]
+    # 2026-12-19: rails at 0.10 / 0.15 / 0.20 all fit slightly loose.
+    # PENDING: channel test (0.00 / 0.03 / 0.06 / 0.09 / 0.12); update with the winner.
+
+# Measurement log: newest first.
+log:
+  - date: 2026-12-19
+    test: fit_rails (dovetail)
+    result: rails 0.10/0.15/0.20 all slightly loose with the printed knob

@@ -39,9 +39,10 @@ Record the search and the decision in a **Prior art** section of `docs/component
 | `src/p3d/<name>.py` | one component module (build123d) |
 | `docs/components/<name>.md` | spec: dimensions, mating rules, print orientation, test status |
 | `src/p3d/export.py` | print orientation, plate layout, STEP + 3MF writing |
-| `src/p3d/tolerances.py` | loads the tolerances YAML |
+| `src/p3d/tolerances.py` | `load()` → `Fits` (class lookup, profile hash check), `lock()` |
+| `src/p3d/fit.py` | generic fit-matrix coupons |
 | `tests/` | pytest: validity, single solid, volume regressions, joints |
-| `tolerances/<printer>-<nozzle>-<material>.yaml` | measured clearances + slicer settings they were measured with |
+| `tolerances/<printer>-<nozzle>-<material>-<process>.yaml` | one per print profile: preset hashes, fit classes, component overrides, measurement log |
 | `profiles/bambu-studio/` | exported Bambu Studio presets (JSON) |
 | `src/p3d/cli.py` | `p3d` CLI: builds parts and fit tests to `build/` |
 | `docs/` | audits, notes |
@@ -64,18 +65,27 @@ This is a normal build123d library, in the style of `bd_warehouse`, so component
 - Units mm. +Z is print-up. +Y is "up" for art and orientation marks.
 - Parts are modelled in their **use frame**, with the origin at the mating face. Print orientation is an export concern (`p3d.export.flipped` / `on_bed`). Each component's doc says which way it prints.
 - **Clearance lives on the receiving side** (channel, hole, socket). The male part is always nominal, so already-printed parts keep fitting after retuning.
-- Clearances are never hard-coded in geometry: pass them in, read defaults from the tolerances YAML.
+- Clearances are never hard-coded in geometry. Pass them in; callers get them from `p3d.tolerances` (fit classes).
 - Respect the nozzle: walls ≥ 3 line widths where load-bearing (`MIN_WALL`), features ≥ 1 line width, no slivers at edges (add lead-ins/notches instead).
 - Holes printed horizontally use a teardrop. Add a small entry chamfer on sliding fits.
 - Every part must be a **single watertight solid**; check before shipping.
 
-## Fit loop (calibrate → print → measure → update)
+## Profiles and fits (the point of this repo)
 
-1. Every fit-critical component has a fit-test generator (`p3d fit-*`): small coupons stepping the clearance, marked with dots (1 dot = first value).
-2. Print with the exact profile recorded in the tolerances file.
-3. Pick the winner. Record value, date, and which test in the YAML with a comment, including what was too tight or loose.
-4. Rebuild. Only tune the receiving side; don't make the user reprint the mating part.
-5. Unmeasured values are marked `# untested` and say what to measure (calipers preferred).
+The goal is a first-time-right print for any new parametric use **without a new test sheet**. That works because fits are measured once per print profile and reused by every component.
+
+- A **print profile** is printer + nozzle + filament + process, as exact Bambu Studio presets. The exported JSON goes in `profiles/bambu-studio/`, and each profile has one `tolerances/<printer>-<nozzle>-<material>-<process>.yaml`.
+- **Fit classes** in the YAML cover orientation × fit. Orientations: `vertical_hole`, `horizontal_hole`, `flat_slide`. Fits: `press`, `snug`, `slide`, `free`, `glue`. Values are per-side clearance on the receiving feature.
+- **Components ask for a class, not a number:** `fits.clear("vertical_hole", "press")`. A component-specific entry (`components:` in the YAML) is only for parts a class can't describe, such as the dovetail, which wedges because of its taper. Record which class it is closest to.
+- **Calibrate a profile once:**
+  1. `p3d profile-lock` records the preset hashes.
+  2. `p3d fit-matrix` makes the coupons. Print them with those exact presets.
+  3. Fill in `fits:` and add a `log:` entry: date, coupon, what was tight or loose.
+- **After that, no test prints for new parts.** Generate the part and print it. If a fit is off, fix the **class value** (which improves every part) rather than the one part, and log it.
+- **Change the profile, remeasure:** p3d warns when a preset's hash no longer matches. A new filament or process gets a new YAML, and a new fit-matrix print.
+- Component-specific fit tests (`p3d fit-channels`, …) are only for special fits, such as tapers and snaps, not for ordinary holes and slots.
+- Prints must use the profile the fits came from. The planned `p3d project` export bakes those presets into the 3MF so this can't drift.
+- Values never measured stay `null`. Components then fall back to a documented default with a warning, so it's obvious when a print relies on a guess.
 
 ## Outputs
 
