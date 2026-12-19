@@ -22,6 +22,14 @@ Then decide, in this order:
 - **Wrap it:** subclass or compose it when it needs print-specific changes (clearances, teardrops, lead-ins).
 - **Write our own:** only when nothing fits or it can't be tuned for printing.
 
+### References and vendoring
+
+- **GitHub/GitLab:** always link with a **permalink at a commit SHA** (`.../blob/<sha>/path#L10-L40`), never a branch. Dependencies are pinned: a version from PyPI, or a git dependency pinned to `rev = "<sha>"`. `uv.lock` is committed.
+- **Pull important things into the repo** under `vendor/<source>/<name>/`, even when they're on GitHub. "Important" means we build on it, port from it, or its loss would hurt. That covers MakerWorld, Printables, Thingiverse, blogs and forum posts, which have no history and can vanish or change silently: always pull the files (STEP/3MF/STL/SCAD/code), the license text, and the page's description or notes.
+- Every vendored folder has a `SOURCE.md` with: URL (permalink), author, license, date retrieved, version, commit or model ID, the sha256 of each file, and what we changed.
+- **This repo is public.** Commit vendored files only if the license allows redistribution (MIT/BSD/Apache, CC-BY, CC-BY-SA, CC0, …). For NC/ND, the "Standard Digital File License", or no license: commit only `SOURCE.md` (link, hashes, notes) and keep the files in the gitignored `vendor/_private/`.
+- Large binaries (> ~10 MB): ask before committing; prefer STEP over meshes, and use Git LFS if needed.
+
 Record the search and the decision in a **Prior art** section of `docs/components/<name>.md`: what was checked, what was used, and why not the rest. The `new-component` skill walks through this.
 
 ## Layout
@@ -37,6 +45,7 @@ Record the search and the decision in a **Prior art** section of `docs/component
 | `profiles/bambu-studio/` | exported Bambu Studio presets (JSON) |
 | `src/p3d/cli.py` | `p3d` CLI: builds parts and fit tests to `build/` |
 | `docs/` | audits, notes |
+| `vendor/<source>/<name>/` | pulled-in upstream files + `SOURCE.md` (provenance, license, hashes) |
 | `build/` | generated output, gitignored |
 
 ## build123d conventions (stay close to upstream)
