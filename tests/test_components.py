@@ -11,7 +11,7 @@ def test_rail_volume_unchanged():
 
 
 def test_slug_and_handle_volumes_unchanged():
-    assert StampSlug(clearance=0.15, diameter=25).volume == pytest.approx(2102.159, abs=1e-2)
+    assert StampSlug(clearance=0.15, diameter=25).volume == pytest.approx(2100.637, abs=1e-2)
     assert StampHandle("knob").volume == pytest.approx(11212.020, abs=1e-2)
 
 
@@ -48,7 +48,7 @@ def test_single_valid_solid(p):
 def test_tolerances_lookup():
     from p3d import tolerances
     fits = tolerances.load()
-    assert fits.component("dovetail.channel") == pytest.approx(0.15)
+    assert fits.component("dovetail.channel") == pytest.approx(0.03)
     with pytest.warns(UserWarning):
         assert fits.clear("vertical_hole", "press", default=0.05) == 0.05
 

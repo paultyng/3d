@@ -41,7 +41,7 @@ def main(argv=None):
             print(f"  {k}: {v[:12]}")
         return
     fits = tolerances.load(a.tolerances)
-    clear = fits.component("dovetail.channel", default=0.15)
+    clear = fits.component("dovetail.channel", default=0.03)
     out = pathlib.Path(a.out)
     clears = lambda s: [float(v) for v in s.split(",")]
 

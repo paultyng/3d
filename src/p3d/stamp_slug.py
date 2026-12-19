@@ -34,7 +34,7 @@ def design_from_svg(path: str, height: float | None = None, width: float | None 
     return comp
 
 
-def plate(design=None, clear: float = 0.15, diameter: float | None = None,
+def plate(design=None, clear: float = 0.03, diameter: float | None = None,
           relief: float = RELIEF, draft: float = DRAFT, mirror_design: bool = True) -> Solid:
     """Stamp plate. `design`: Face/Compound of faces in the XY plane, reading correctly.
     `diameter`: plate size; default fits the design plus MARGIN (and never below the
@@ -66,7 +66,7 @@ class StampSlug(BasePartObject):
     """Stamp plate as a build123d object. Origin at the centre of the back (channel) face,
     design toward +Z; carries the ``"dovetail"`` joint for a :class:`p3d.stamp_handle.StampHandle`."""
 
-    def __init__(self, design=None, clearance: float = 0.15, diameter: float | None = None,
+    def __init__(self, design=None, clearance: float = 0.03, diameter: float | None = None,
                  relief: float = RELIEF, draft: float = DRAFT, mirror_design: bool = True,
                  rotation: RotationLike = (0, 0, 0), align=None, mode: Mode = Mode.ADD):
         super().__init__(plate(design, clearance, diameter, relief, draft, mirror_design),

@@ -27,11 +27,11 @@ A tapered dovetail rail under a handle slides into a channel in the back of a pa
 
 ## Printability (0.4 mm nozzle)
 
-- **Wall beside the channel's stop:** at least 1.6 mm, which sets the minimum round-plate size. See `min_plate_diameter()`; about 18 mm at 0.15.
+- **Wall beside the channel's stop:** at least 1.6 mm, which sets the minimum round-plate size. See `min_plate_diameter()`; about 17.6 mm at 0.03 (stamps use 18 mm minimum).
 - **Channel exit at the plate's edge:** the lips thin out where the channel leaves the plate, so `lead_in()` cuts away anything under 1.2 mm.
 - **Print orientation:**
   - Handles print top-down with the rail up, so the sloped sides need no supports.
-  - Plates print face-up, with the channel on the bed. Keep elephant-foot compensation on (0.15) or the channel mouth narrows.
+  - Plates print face-up, with the channel on the bed. Keep elephant-foot compensation on (0.15); the 0.4 mm entry chamfer on the channel edges also helps.
 
 ## Prior art (checked 2026-12-19)
 

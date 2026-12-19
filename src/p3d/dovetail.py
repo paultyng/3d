@@ -64,10 +64,16 @@ def rail(d: Dovetail = STANDARD, size_offset: float = 0.0) -> Solid:
     return _loft(sec, -d.rail_len / 2, d.rail_len / 2, d.k, -1)
 
 
-def channel_cutter(clear: float, y_start: float = -40.0, d: Dovetail = STANDARD) -> Solid:
+def channel_cutter(clear: float, y_start: float = -40.0, d: Dovetail = STANDARD,
+                   entry_chamfer: float = 0.4) -> Solid:
     """Subtract from a part whose joint face is z = 0 and whose centre is (0, 0).
-    Runs from y_start (past the part's -Y edge) to the stop at +rail_len/2 + clear."""
+    Runs from y_start (past the part's -Y edge) to the stop at +rail_len/2 + clear.
+    `entry_chamfer`: 45° break on the channel edges at the joint face, which prints on the bed
+    and otherwise narrows from elephant foot."""
     sec = _trapezoid(d, clear).union(box(-d.neck / 2 - clear, -0.5, d.neck / 2 + clear, 0.01))
+    if entry_chamfer:
+        a, e = d.neck / 2 + clear, entry_chamfer
+        sec = sec.union(Polygon([(-a - e, -0.5), (a + e, -0.5), (a + e, 0), (a, e), (-a, e), (-a - e, 0)]))
     sec = sec.simplify(0.001)
     y1 = d.rail_len / 2 + clear
     return _loft(sec, y_start, y1, d.k, 1).moved(Pos(0, 0, -0.01))
@@ -113,9 +119,10 @@ class DovetailChannel(BasePartObject):
     seats a rail in it."""
 
     def __init__(self, clearance: float, y_start: float = -40.0, d: Dovetail = STANDARD,
+                 entry_chamfer: float = 0.4,
                  rotation: RotationLike = (0, 0, 0), align=None, mode: Mode = Mode.SUBTRACT):
         self.dovetail = d
-        super().__init__(channel_cutter(clearance, y_start, d), rotation, align, mode)
+        super().__init__(channel_cutter(clearance, y_start, d, entry_chamfer), rotation, align, mode)
 
 
 def channel_joint(part) -> RigidJoint:

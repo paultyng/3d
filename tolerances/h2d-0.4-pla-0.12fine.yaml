@@ -41,13 +41,18 @@ fits:
 # (e.g. the dovetail's taper wedges it, so it runs tighter than a plain slide).
 components:
   dovetail.channel:
-    clear: 0.15
+    clear: 0.03
     class: [flat_slide, snug]
-    # 2026-12-19: rails at 0.10 / 0.15 / 0.20 all fit slightly loose.
-    # PENDING: channel test (0.00 / 0.03 / 0.06 / 0.09 / 0.12); update with the winner.
+    # 2026-12-19: channel test 0.00/0.03/0.06/0.09/0.12 with the printed knob (rail
+    # nominal): 0.03 (2 dots) seats with a firm push, no wobble, removable by hand.
+    # Directional: insert narrow end (handle groove side) first, toward the stop.
+    # Since then: 0.4 mm entry chamfer added at the joint face (not in the tested blocks).
 
 # Measurement log: newest first.
 log:
+  - date: 2026-12-19
+    test: fit_channels (dovetail), 0.00-0.12
+    result: 2 dots (0.03) best; firm seat, no wobble. Tighter when inserted backwards (expected, taper).
   - date: 2026-12-19
     test: fit_rails (dovetail)
     result: rails 0.10/0.15/0.20 all slightly loose with the printed knob
