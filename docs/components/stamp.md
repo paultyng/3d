@@ -16,3 +16,12 @@ Round stamp plate (5 mm) with the dovetail channel in its back and an optional r
 | Bayonet / twist-lock stamps | quarter-turn lock with a fit clearance setting | Possible alternative for the handle. Not needed while the dovetail works. |
 | Parametric text stamps | relief 0.8–3 mm; an optional raised **rim** acting as a depth stop | Our relief of 1.5 mm is in range. **Tweak:** add an optional rim height to `StampSlug` for even-depth medallions. |
 | Draft angle | no published guidance found | Our 8° is our own choice; keep it until impressions say otherwise. |
+
+## Standard sizes
+
+`SIZES` in `p3d.stamp_slug`: xs 18, s 20, m 25, l 30, xl 40 mm. 18 mm is the smallest that keeps the channel walls printable. All of them fit the stamp case (slots take up to 50 mm).
+
+```sh
+uv run p3d slug --size m      # one 25 mm blank
+uv run p3d slugs              # all five on one plate
+```

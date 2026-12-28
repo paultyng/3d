@@ -89,3 +89,11 @@ def test_polarity_tool_hangs_level_and_keeps_its_volume():
     hole = Pos(tool.center().X, 0, THICK / 2) * Cylinder(THREAD_D / 2 - 0.02, THICK)
     assert (tool & hole).volume < 1e-6
     assert tool.volume == pytest.approx(8888.7, rel=2e-3)             # letters vary with the font
+
+
+@pytest.mark.parametrize("name", ["xs", "s", "m", "l", "xl"])
+def test_slug_presets(name):
+    from p3d.stamp_slug import SIZES
+    p = StampSlug(diameter=SIZES[name])
+    assert p.is_valid and len(p.solids()) == 1
+    assert p.bounding_box().size.X == pytest.approx(SIZES[name], abs=0.01)

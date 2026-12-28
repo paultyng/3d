@@ -27,6 +27,9 @@ def main(argv=None):
     ap.add_argument("--out", default=str(tolerances.ROOT / "build"))
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("slug"); s.add_argument("--diameter", type=float); s.add_argument("--svg"); s.add_argument("--height", type=float)
+    s.add_argument("--size", choices=sorted(ss.SIZES, key=ss.SIZES.get), help="standard blank size")
+    sl = sub.add_parser("slugs", help="one plate of standard blank slugs")
+    sl.add_argument("--sizes", default="xs,s,m,l,xl")
     h = sub.add_parser("handle"); h.add_argument("--style", default="knob", choices=sorted(sh.PROFILES))
     h.add_argument("--top-svg"); h.add_argument("--top-height", type=float, default=10)
     sub.add_parser("rail"); sub.add_parser("cutter")
@@ -53,9 +56,13 @@ def main(argv=None):
 
     if a.cmd == "slug":
         art = ss.design_from_svg(a.svg, height=a.height) if a.svg else None
-        p = ss.StampSlug(art, clearance=clear, diameter=a.diameter)
+        p = ss.StampSlug(art, clearance=clear, diameter=a.diameter or (ss.SIZES[a.size] if a.size else None))
         d = round(p.bounding_box().size.X)
         _write(f"stamp_slug_{d}mm" + ("" if a.svg else "_blank"), [("stamp", p)], out)
+    elif a.cmd == "slugs":
+        names = a.sizes.split(",")
+        _write("stamp_slugs", [(f"slug_{n}_{ss.SIZES[n]:g}mm", ss.StampSlug(clearance=clear, diameter=ss.SIZES[n]))
+                               for n in names], out)
     elif a.cmd == "handle":
         art = ss.design_from_svg(a.top_svg, height=a.top_height) if a.top_svg else None
         _write(f"handle_{a.style}", [(a.style, flipped(sh.StampHandle(a.style, art)))], out)

@@ -46,3 +46,7 @@ Tweaks taken from this:
 - **Corner chamfer / entry chamfer option** (as BOSL2 has): softens the channel mouth and the rail edges. Already planned as the 0.4 mm entry chamfer.
 - **Angle:** ours is ≈30° from vertical, much steeper than woodworking's 1:6 (≈9.5°, BOSL2's default). That's intentional: it gives more hold on a 2.2 mm-high joint, and the rail prints rail-up with no support. Keep it.
 - Nothing worth vendoring.
+
+## Fit status
+
+At the measured 0.03 clearance, **small plates seat right but larger plates (about 30 mm and up) come off the printer tight.** A little sanding of the channel's sloped sides near the closed end fixes them: 220–320 grit on a thin stick, stroking along the channel, testing often. A size-dependent clearance is planned once the 40 mm test slugs are printed.

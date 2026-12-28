@@ -17,6 +17,9 @@ RELIEF = 1.5       # design height above the plate
 DRAFT = 8.0        # degrees of draft on the design's sides (releases from clay)
 MARGIN = 1.6       # plate rim beyond the design
 MIN_WALL = 1.2     # thinnest wall left beside the channel (3 lines at 0.4 mm)
+# Standard blank sizes (plate diameter, mm). 18 is the smallest that keeps the channel walls
+# printable; the case's slots take up to 50.
+SIZES = {"xs": 18.0, "s": 20.0, "m": 25.0, "l": 30.0, "xl": 40.0}
 
 
 def design_from_svg(path: str, height: float | None = None, width: float | None = None):

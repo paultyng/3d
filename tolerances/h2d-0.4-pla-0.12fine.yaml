@@ -50,6 +50,13 @@ components:
 
 # Measurement log: newest first.
 log:
+  - date: 2026-12-20
+    test: full stamp plate (10 stamps, 18-48.5 mm) at 0.03
+    result: >-
+      Not an easy fit off the printer. Small plates seat right; the larger ones (about 30 mm
+      and up) are tight at the seat and needed light sanding of the channel flanks near the
+      stop, after which they work well. Likely more shrink/bow on big plates. Candidate fix:
+      clearance that grows with plate size (fit_large_slugs: 40 mm at 0.03/0.06/0.09, unprinted).
   - date: 2026-12-19
     test: fit_channels (dovetail), 0.00-0.12
     result: 2 dots (0.03) best; firm seat, no wobble. Tighter when inserted backwards (expected, taper).
