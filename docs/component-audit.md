@@ -11,6 +11,7 @@ machine, not in this repo yet.
 | Dovetail joint (+ fit tests) | `DovetailRail`, `DovetailChannel` | pottery stamps | channel clearance under test (0.00–0.12) |
 | Stamp slug | `StampSlug` | pottery stamps | done; matches the printed plates |
 | Stamp handle | `StampHandle("knob" \| "classic" \| "thumb")` | pottery stamps | done; knob matches the printed one, top art optional (none by default) |
+| Magnet polarity tool | `PolarityTool` | any project with magnets (trains, stamp case) | not printed yet; includes a string test for true north |
 
 ## Wooden-railway trains (Brio-compatible) — strongest candidate
 
