@@ -5,9 +5,9 @@ A double-ended wand that picks up disc magnets a known way round, so every magne
 - **Magnets:** two 6×2 mm discs, one glued into a slot behind each tip. **Both have north toward the arrow head.** The N tip (pointed end) shows north; the S tip (square end) shows south.
 - **Tips:** a 0.5 mm nib, 5.4 mm wide, seats 6, 8 and 10 mm magnets slightly below the pocket rim.
 - **Hold:** 1.5 mm of plastic (`skin` 1.0 + nib 0.5) separates the tool's magnet from the one it picks up. A larger `--skin` holds less.
-- **Fits** (from the tolerances file): the slots use `vertical_hole/glue`, unmeasured so far, so the default is 0.15 per side.
+- **Fits** (from the tolerances file): the slots use `vertical_hole/glue`, not confirmed yet, so the default is 0.15 per side.
 - **Print orientation:** flat, letters up, as modelled. No supports.
-- **Status:** printed once. It floats with two 6×2 mm magnets dry-fitted in the slots. Slot tightness, glued hold and the string method are not recorded yet.
+- **Status:** printed once. It floats with two 6×2 mm magnets dry-fitted in the slots. At 0.15 per side the magnets go in and out easily by hand before gluing. Glued 2026-12-28; the glued hold is still being tested, and the string method is untested.
 
 ## Find north with a string or a bowl of water, before gluing
 
