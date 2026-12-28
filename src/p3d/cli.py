@@ -3,6 +3,7 @@
   p3d slug     [--diameter 25] [--svg art.svg --height 20]
   p3d handle   [--style knob] [--top-svg art.svg --top-height 10]
   p3d rail | cutter
+  p3d polarity-tool [--magnet-d 6] [--magnet-t 2] [--skin 1]
   p3d fit-channels [--clears 0,0.03,0.06,0.09,0.12]
   p3d fit-rails    [--clears 0.10,0.15,0.20]
   p3d fit-matrix   generic fit coupons, once per print profile
@@ -33,6 +34,9 @@ def main(argv=None):
     fr = sub.add_parser("fit-rails"); fr.add_argument("--clears", default="0.10,0.15,0.20")
     cs = sub.add_parser("case", help="carry case for stamps + handle (magnet lid)")
     cs.add_argument("--slots", type=int, default=16); cs.add_argument("--max-d", type=float, default=50.0)
+    pt = sub.add_parser("polarity-tool", help="double-ended N/S magnet wand")
+    pt.add_argument("--magnet-d", type=float, default=6.0); pt.add_argument("--magnet-t", type=float, default=2.0)
+    pt.add_argument("--skin", type=float, default=1.0, help="plastic over the magnets; thicker holds less")
     fm = sub.add_parser("fit-matrix", help="generic fit coupons: measure once per profile")
     fm.add_argument("--clears", default="0,0.05,0.10,0.15,0.20,0.25,0.30")
     sub.add_parser("profile-lock", help="record hashes of profiles/bambu-studio/*.json in the tolerances file")
@@ -69,6 +73,10 @@ def main(argv=None):
         lip = fits.clear("flat_slide", "free", default=0.3)
         _write(f"stamp_case_{a.slots}", [("box", sc.StampCaseBox(a.slots, a.max_d, magnet_clear=mag)),
                                           ("lid", sc.StampCaseLid(a.slots, a.max_d, magnet_clear=mag, lip_clear=lip))], out)
+    elif a.cmd == "polarity-tool":
+        from p3d.polarity_tool import PolarityTool
+        mag = fits.clear("vertical_hole", "glue", default=0.15)
+        _write("polarity_tool", [("polarity_tool", PolarityTool(a.magnet_d, a.magnet_t, a.skin, mag))], out)
     elif a.cmd == "fit-matrix":
         from p3d.fit import fit_matrix
         _write("fit_matrix", fit_matrix(clears(a.clears)), out)

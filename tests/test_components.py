@@ -1,7 +1,7 @@
 import pytest
 from build123d import Box, BuildPart, Locations, Pos
 
-from p3d import STANDARD, DovetailChannel, DovetailRail, StampHandle, StampSlug
+from p3d import STANDARD, DovetailChannel, DovetailRail, PolarityTool, StampHandle, StampSlug
 from p3d import dovetail as dt
 from p3d.export import flipped
 
@@ -65,3 +65,27 @@ def test_stamp_case_lid_seats_without_overlap():
     assert b.is_valid and l.is_valid and len(b.solids()) == 1 and len(l.solids()) == 1
     b.joints["lid"].attach(l.joints["lid"])
     assert (b & l).volume < 1e-6
+
+
+@pytest.mark.parametrize("d,t,skin", [(6, 2, 1.0), (6, 2, 2.4), (8, 2, 1.0), (10, 3, 1.0)])
+def test_polarity_tool_holds_a_magnet_behind_each_tip(d, t, skin):
+    from build123d import Cylinder
+    from p3d.polarity_tool import NIB_H, REACH
+    tool = PolarityTool(d, t, skin)
+    assert tool.is_valid and len(tool.solids()) == 1
+    for joint in ("north", "south"):
+        tip = tool.joints[joint].location
+        at = lambda depth, h: tip * Pos(0, 0, -depth - h / 2) * Cylinder(d / 2, h)
+        assert (tool & at(NIB_H + skin, t)).volume < 1e-6             # magnet fits
+        skin_disc = at(NIB_H, skin)
+        assert (tool & skin_disc).volume == pytest.approx(skin_disc.volume, rel=1e-6)
+    assert tool.joints["north"].location.position.X == REACH
+
+
+def test_polarity_tool_hangs_level_and_keeps_its_volume():
+    from build123d import Cylinder
+    from p3d.polarity_tool import THICK, THREAD_D
+    tool = PolarityTool()
+    hole = Pos(tool.center().X, 0, THICK / 2) * Cylinder(THREAD_D / 2 - 0.02, THICK)
+    assert (tool & hole).volume < 1e-6
+    assert tool.volume == pytest.approx(8888.7, rel=2e-3)             # letters vary with the font
