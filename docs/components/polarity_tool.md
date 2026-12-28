@@ -7,7 +7,7 @@ A double-ended wand that picks up disc magnets a known way round, so every magne
 - **Hold:** 1.5 mm of plastic (`skin` 1.0 + nib 0.5) separates the tool's magnet from the one it picks up. A larger `--skin` holds less.
 - **Fits** (from the tolerances file): the slots use `vertical_hole/glue`, unmeasured so far, so the default is 0.15 per side.
 - **Print orientation:** flat, letters up, as modelled. No supports.
-- **Status:** not printed yet. The hold, slot fit and string test are untested on a real part.
+- **Status:** printed once. It floats with two 6×2 mm magnets dry-fitted in the slots. Slot tightness, glued hold and the string method are not recorded yet.
 
 ## Find north with a string or a bowl of water, before gluing
 
