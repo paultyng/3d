@@ -90,7 +90,13 @@ The goal is a first-time-right print for any new parametric use **without a new 
 ## Outputs
 
 - **STEP** for CAD (SolidCraft opens it for live iteration and rendering).
-- **3MF** for Bambu Studio / MakerWorld. Goal: project 3MFs with printer/process/filament presets baked in via the Bambu Studio CLI (`p3d project`, planned), so files never need hand re-saving.
+- **3MF: always a Bambu Studio project 3MF** unless the user explicitly asks for a "plain" 3MF. One file per job, with:
+  - the H2D printer, process and filament settings baked in (the user's local H2D setup, below), so it opens ready to slice;
+  - one plate per print that needs different settings or a different pause, with the parts already laid out;
+  - pauses (magnet or insert drops) set at the right layer, computed from the first-layer and layer heights;
+  - parts named meaningfully.
+
+  A plain 3MF (geometry only) loses all of that: Bambu Studio imports it as shape only, with its default 0.20 mm process and no pauses.
 - Default print setup: H2D, 0.4 mm nozzle, PLA, 0.12 mm Fine, elephant foot comp 0.15, X-Y hole/contour comp 0, ironing off.
 
 ## Plates and colours
