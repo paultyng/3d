@@ -9,20 +9,22 @@ A double-ended wand that picks up disc magnets a known way round, so every magne
 - **Print orientation:** flat, letters up, as modelled. No supports.
 - **Status:** not printed yet. The hold, slot fit and string test are untested on a real part.
 
-## Find north with a string, before gluing
+## Find north with a string or a bowl of water, before gluing
 
-A freely hanging magnet turns until its north pole points to geographic north. The whole tool does the same, so it can check itself.
+A magnet that hangs or floats freely turns until its north pole points to geographic north. The whole tool does the same, so it can check itself.
 
 1. Work out which way north is from a map or the sun. If you use a compass or phone, do it before the magnets come out, because they throw it off.
 2. Take two magnets from the same stack without flipping either one. Mark the same face on both with a marker.
 3. Drop one into each slot, dry. Both marked faces point the same way, **toward the arrow head**. Hold them in with tape.
-4. Tie a long, thin thread through the centre hole so the tool hangs level. Keep it well away from steel, speakers and other magnets.
-5. Let it settle. Turn it away by hand and let it settle again: it must come back to the same direction. If it doesn't, the thread is twisting it, so use a longer or thinner one.
+4. Let the tool turn freely, well away from steel, speakers and other magnets. Either way works:
+   - **String:** tie a long, thin thread through the centre hole so the tool hangs level.
+   - **Water:** float the tool in a bowl that isn't steel, wide enough that it never touches the sides. If it sinks, set it on a piece of foam.
+5. Let it settle. Turn it away by hand and let it settle again: it must come back to the same direction. If it doesn't, the thread is twisting it (use a longer or thinner one) or it is touching the bowl.
 6. Read the arrow:
    - **Points north:** the marked faces are north. The magnets are the right way round.
    - **Points south:** the marked faces are south. Flip **both** magnets and repeat the test.
    - **Settles nowhere in particular:** the two magnets probably oppose each other. Flip **one** and repeat the test.
-7. Glue the magnets without turning them. Let the glue cure fully before the tool touches another magnet, or the pull can drag them out.
+7. If you used water, dry the tool, slots and magnets. Glue the magnets without turning them. Let the glue cure fully before the tool touches another magnet, or the pull can drag them out.
 
 ## Use
 
